@@ -11,7 +11,7 @@
       "name": "torizon-pre-push-triage",
       "source": "./plugins/torizon-pre-push-triage",
       "description": "Pre-push triage for the Torizon Yocto layers and toradex-manifest: deterministic checks, commit-message and layer review agents, a bitbake parse and a stamp the pre-push hook checks; after the PR/MR is opened as a draft, an independent review and a 'review done' comment.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "bitbake-watch",
