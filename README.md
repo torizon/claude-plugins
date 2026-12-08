@@ -38,6 +38,8 @@ Requirements:
 - `gh` (GitHub) or `glab` (GitLab), signed in, for the PR/MR step;
 - optional: `shellcheck` and `oelint-adv`; without them those checks are
   reported as SKIP.
+- optional, for the council step: the `claude-council` plugin and the
+  `codex` CLI, signed in; without them that step is skipped.
 
 Per clone (stored in the clone's git config):
 

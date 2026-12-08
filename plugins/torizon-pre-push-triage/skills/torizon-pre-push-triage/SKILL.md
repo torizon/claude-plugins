@@ -142,6 +142,24 @@ PR/MR to be opened (always as a draft), the triage continues on the forge:
    review is that it is not anchored on them. For risky changes (OTA,
    U-Boot, secure boot, aktualizr), launch two reviewers with different
    focuses (runtime behaviour; packaging and integration).
+
+   **Optional council (off by default).** The `claude-council` plugin
+   costs tokens and time: a codex-only round took about 5 minutes, and
+   the seat is capped at 20 (`COUNCIL_CLI_TIMEOUT`). Run it only when the
+   person asks for it ("run it past the council"). For changes where a
+   mistake can leave a board unbootable or without rollback (OTA, U-Boot,
+   secure boot, aktualizr, greenboot, fuses, `/bin/sh`), suggest it in
+   one line and wait for the answer. If the plugin is not installed, or
+   the `codex` CLI is missing or not signed in, skip it and say so. Run
+   only the `codex` seat (`--providers=codex`; the name is `codex`, not
+   `codex-cli`). Give it local paths to read instead of a large `--file`:
+   prompts over 128 KiB fail with "Argument list too long"
+   (hex/claude-council#101). Leave out `claude-cli`: it has no tools and
+   is the same model family, so it is not an independent check. The
+   council's findings go through step 2 like any other reviewer's: verify
+   each one before it goes anywhere. The plugin leaves `## 🧭 Synthesis`
+   empty in its saved file; write the synthesis to a file if it will be
+   read outside the chat.
 2. **Verify every finding yourself** before using it: run the command,
    read the line. A reviewer can be wrong (for example, reading only the
    `defconfig` and missing the fragment the recipe applies). Drop what does
