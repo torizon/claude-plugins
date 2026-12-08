@@ -150,12 +150,17 @@ PR/MR to be opened (always as a draft), the triage continues on the forge:
    mistake can leave a board unbootable or without rollback (OTA, U-Boot,
    secure boot, aktualizr, greenboot, fuses, `/bin/sh`), suggest it in
    one line and wait for the answer. If the plugin is not installed, or
-   the `codex` CLI is missing or not signed in, skip it and say so. Run
-   only the `codex` seat (`--providers=codex`; the name is `codex`, not
-   `codex-cli`). Give it local paths to read instead of a large `--file`:
-   prompts over 128 KiB fail with "Argument list too long"
-   (hex/claude-council#101). Leave out `claude-cli`: it has no tools and
-   is the same model family, so it is not an independent check. The
+   no seat is available (no signed-in `codex` CLI and no other vendor
+   configured), skip it and say so. Use
+   the `codex` seat by default (`--providers=codex`; the name is `codex`,
+   not `codex-cli`): it reads the repository in a read-only sandbox. Give
+   it local paths to read instead of a large `--file`: prompts over
+   128 KiB fail with "Argument list too long" (hex/claude-council#101).
+   Add other vendors' seats when they are configured (for example
+   `--providers=codex,gemini`; `query-council.sh --list-default` shows
+   them). They only see the question, so put the relevant code in it and
+   treat their findings as leads. Leave out `claude-cli`: it has no tools
+   and is the same model family, so it is not an independent check. The
    council's findings go through step 2 like any other reviewer's: verify
    each one before it goes anywhere. The plugin leaves `## 🧭 Synthesis`
    empty in its saved file; write the synthesis to a file if it will be
